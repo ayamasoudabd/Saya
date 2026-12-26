@@ -1,203 +1,107 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#173c32">
-<meta name="description" content="سَعْي — منجزك اليومي وميزانيتك في مكان واحد">
-<title>سَعْي | منجزك اليومي</title>
-<link rel="manifest" href="manifest.webmanifest">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1B4332"><meta name="apple-mobile-web-app-capable" content="yes"><title>سَعْي — متابعة اليوم والميزانية</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--green:#173c32;--green2:#285849;--mint:#e8f1ec;--paper:#fbfaf7;--ink:#24352f;--muted:#78847e;--line:#e5e9e5;--gold:#b18b61;--pink:#f5e8e8;--purple:#eee9f5;--shadow:0 8px 26px #183b3010}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.55}
-button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.app{max-width:1050px;margin:auto;padding:14px 14px 90px}
-header{background:linear-gradient(135deg,#173c32,#315f4d);color:white;border-radius:22px;padding:20px;box-shadow:var(--shadow)}
-.top{display:flex;align-items:center;justify-content:space-between;gap:10px}.brand{font-size:25px;font-weight:850;letter-spacing:1px}.tag{font-size:12px;color:#d8e8df}
-.datebar{display:flex;align-items:center;gap:8px;margin-top:16px;flex-wrap:wrap}.datebar input{background:#ffffff18;color:white;border:1px solid #ffffff55;border-radius:10px;padding:8px}.datebar input::-webkit-calendar-picker-indicator{filter:invert(1)}
-.quote{margin-top:14px;background:#ffffff14;padding:10px 13px;border-radius:12px;font-size:13px}
-.heroStats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}.stat{background:#ffffff12;border:1px solid #ffffff20;border-radius:13px;padding:10px}.stat b{display:block;font-size:22px}.stat span{font-size:11px;color:#d8e8df}
-nav{display:flex;gap:7px;overflow:auto;padding:13px 0;position:sticky;top:0;background:var(--paper);z-index:4}
-nav button{white-space:nowrap;padding:9px 13px;border-radius:30px;background:white;border:1px solid var(--line);color:var(--ink);font-size:13px}
-nav button.active{background:var(--green);color:white;border-color:var(--green)}
-.panel{display:none}.panel.active{display:block}
-.card{background:white;border:1px solid var(--line);border-radius:18px;padding:15px;margin:10px 0;box-shadow:var(--shadow)}
-.sectionHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.sectionHead h2{font-size:18px;margin:0}.weight{font-size:12px;color:var(--green);background:var(--mint);padding:5px 9px;border-radius:20px}
-.progress{height:8px;background:#edf0ed;border-radius:20px;overflow:hidden;margin:8px 0}.progress i{display:block;height:100%;background:linear-gradient(90deg,#6c9c81,#173c32);width:0%;border-radius:20px}
-.subhead{font-size:14px;font-weight:750;margin:15px 0 8px;color:var(--green)}
-.taskgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.task{border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;align-items:center;justify-content:space-between;gap:7px;min-height:48px}
-.task label{font-size:13px;display:flex;align-items:center;gap:7px;flex:1}.task input[type=checkbox]{width:19px;height:19px;accent-color:var(--green)}
-.task input[type=number],.task select{width:82px;min-width:0;border:1px solid var(--line);border-radius:8px;padding:6px;background:#fcfcfa}
-.task small{font-size:10px;color:var(--muted)}
-.field{display:flex;flex-direction:column;gap:5px;margin:8px 0}.field label{font-size:12px;color:var(--muted)}.field input,.field select,.field textarea{border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff;width:100%;color:var(--ink)}
-textarea{min-height:74px;resize:vertical}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.btn{background:var(--green);color:white;border-radius:10px;padding:10px 14px;font-size:13px}.btn.light{background:var(--mint);color:var(--green)}.btn.danger{background:#f8e9e8;color:#9b3932}.btn.small{padding:6px 10px}
-.note{font-size:12px;color:var(--muted)}.total{font-size:25px;font-weight:800;color:var(--green)}
-.mealrow,.expense{display:grid;grid-template-columns:1fr 95px 35px;gap:7px;align-items:center;margin:7px 0}.mealrow input,.expense input{min-width:0;width:100%;border:1px solid var(--line);border-radius:9px;padding:8px}
-.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:right;padding:9px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-weight:600}
-.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.kpi{background:#f8faf8;border-radius:12px;padding:12px}.kpi b{display:block;font-size:19px}
-.barline{display:flex;align-items:center;gap:8px;margin:9px 0;font-size:12px}.barline span:first-child{width:100px}.barline .progress{flex:1;margin:0}
-footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
-@media(min-width:700px){.app{padding:22px 24px 90px}.taskgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.heroStats{max-width:520px}.card{padding:19px}}
-@media(max-width:390px){.taskgrid{grid-template-columns:1fr}.heroStats{grid-template-columns:repeat(3,1fr)}.stat b{font-size:18px}.two{grid-template-columns:1fr}}
+:root{--bg:#F8F5EE;--green:#1B4332;--mid:#2D6A4F;--soft:#E9F2EC;--gold:#B08D57;--goldsoft:#F6EFE2;--line:#E6DFD3;--ink:#232825;--muted:#666E69;--red:#B33A3A}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}body{font-family:Tajawal,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:90px;line-height:1.5}
+header{background:linear-gradient(135deg,var(--green),var(--mid));color:#fff;padding:18px 16px 22px;border-radius:0 0 25px 25px;position:sticky;top:0;z-index:5;box-shadow:0 5px 18px #1b433226}
+.head{display:flex;justify-content:space-between;align-items:center;gap:10px}.brand{font:700 1.7rem Amiri,serif}.date{max-width:155px;background:#ffffff20;color:white;border:1px solid #ffffff55;border-radius:10px;padding:7px;font:700 .85rem Tajawal}.quote{color:#eee0c4;font-size:.85rem;margin:8px 0 12px}.track,.bar{height:10px;background:#0003;border-radius:30px;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,#d4b47a,#f3dfaf);border-radius:30px}.stats{display:flex;justify-content:space-between;font-size:.8rem;font-weight:800;margin-top:6px;gap:8px}
+main{max-width:740px;margin:auto;padding:14px}.page{display:none}.page.active{display:block}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:13px;box-shadow:0 4px 18px #1b43320d}
+.ch{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:10px}.ct{font-weight:800;color:var(--green);font-size:1rem}.badge{background:var(--goldsoft);color:#8c6a35;border:1px solid #b08d5744;border-radius:30px;padding:3px 8px;font-size:.74rem;font-weight:800;white-space:nowrap}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px dashed var(--line)}.row:last-child{border:0}.lbl{font-size:.88rem;flex:1}.check{border:1.5px solid var(--line);background:#faf8f3;color:var(--muted);border-radius:9px;padding:7px 9px;min-width:66px;font:700 .78rem Tajawal}.check.on{background:var(--green);color:#fff;border-color:var(--green)}.smallgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.check.small{min-width:0;padding:7px 2px;font-size:.72rem}
+input,select,textarea{font: .86rem Tajawal,sans-serif;border:1.5px solid var(--line);border-radius:9px;padding:8px;background:#fcfbf8;color:var(--ink);min-width:0;max-width:100%}input[type=number]{width:96px;text-align:center}textarea{width:100%;min-height:65px;margin-top:6px}.flex{display:flex;gap:7px;align-items:center;margin:8px 0}.flex input{flex:1;width:100%}
+.btn{border:0;border-radius:9px;padding:9px 12px;background:var(--green);color:#fff;font:800 .83rem Tajawal}.btn.light{background:var(--soft);color:var(--green)}.btn.red{background:#fbeaea;color:var(--red)}.del{border:0;border-radius:7px;background:#fbeaea;color:var(--red);padding:5px 8px;font:700 .75rem Tajawal}
+.notice{background:var(--goldsoft);border-radius:10px;padding:9px;font-size:.8rem;margin:8px 0}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.grid2 label{font-size:.78rem;color:var(--muted)}.grid2 input{width:100%;margin-top:3px}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}.stat{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 3px;text-align:center}.stat b{display:block;color:var(--green);font-size:1rem}.stat span{font-size:.68rem;color:var(--muted)}
+.bar{height:9px;background:var(--line)}.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--gold));border-radius:20px}.baritem{margin:10px 0}.barlabel{display:flex;justify-content:space-between;font-size:.8rem;font-weight:800;margin-bottom:4px}
+nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:7px 2px calc(8px + env(safe-area-inset-bottom));z-index:8;box-shadow:0 -4px 16px #0000000d}.nav{border:0;background:none;color:var(--muted);font:700 .68rem Tajawal;padding:5px 6px;border-radius:9px;display:flex;flex-direction:column;align-items:center;gap:2px}.nav b{font-size:1.15rem}.nav.active{background:var(--soft);color:var(--green)}.muted{font-size:.78rem;color:var(--muted)}.item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:.85rem}
 </style>
 </head>
 <body>
-<div class="app">
-<header>
- <div class="top"><div><div class="brand">سَــعْــي</div><div class="tag">من الحبر إلى الأثر… ومن السعي إلى الثمرة</div></div><div style="font-size:30px">✦</div></div>
- <div class="datebar"><span>اليوم</span><input type="date" id="day"></div>
- <div class="quote" id="quote">«إنما الأيام مراحل، فاغتنمي يومك بما ينفعك»</div>
- <div class="heroStats">
-  <div class="stat"><b id="overall">0%</b><span>إنجاز اليوم</span></div>
-  <div class="stat"><b id="calTotal">0</b><span>السعرات</span></div>
-  <div class="stat"><b id="expenseTotal">0</b><span>مصروف اليوم ج.م</span></div>
- </div>
-</header>
-<nav>
- <button class="active" data-tab="daily">اليوم</button><button data-tab="family">الأسرة والمنزل</button><button data-tab="mind">غذاء العقل</button><button data-tab="habits">العادات والغذاء</button><button data-tab="money">الميزانية والديون</button><button data-tab="reports">التقارير</button><button data-tab="backup">النسخ الاحتياطي</button>
-</nav>
+<header><div class="head"><div class="brand">سَعْي</div><input class="date" type="date" id="date"></div><div class="quote" id="quote">«وأن ليس للإنسان إلا ما سعى»</div><div class="track"><div class="fill" id="totalFill"></div></div><div class="stats"><span id="totalText">إنجاز اليوم: 0%</span><span id="calText">السعرات: 0 / 1500</span></div></header>
 <main>
-<section id="daily" class="panel active">
- <div class="card"><div class="sectionHead"><h2>العبادات</h2><span class="weight">65% من الإنجاز</span></div><div class="progress"><i id="p-worship"></i></div><div class="note" id="t-worship">0% من القسم</div>
-  <div class="subhead">أولًا: الصلاة والسنن والأذكار — 25%</div><div class="taskgrid" id="prayers"></div>
-  <div class="task"><label>صلاة القيام (عدد الركعات)</label><select id="qiyam"><option value="0">0</option><option>2</option><option>4</option><option>6</option><option>8</option></select></div>
-  <div class="subhead">ثانيًا: القرآن — 20%</div><div class="taskgrid">
-   <div class="task"><label>قراءة القرآن (أجزاء)</label><input id="qRead" type="number" min="0" max="30" step=".25" placeholder="0"></div>
-   <div class="task"><label>الحفظ (صفحات)</label><input id="qMem" type="number" min="0" step=".5" placeholder="0.5"></div>
-   <div class="task"><label>التفسير (عدد الآيات)</label><input id="qTaf" type="number" min="0" max="20" placeholder="1"></div>
-   <div class="task"><label><input type="checkbox" id="qTad"> التدبر</label></div>
-  </div>
-  <div class="field"><label>آية استوقفتني</label><textarea id="qAyah" placeholder="اكتبي الآية وتأملك فيها…"></textarea></div>
-  <div class="subhead">ثالثًا: الأذكار — 10%</div><div class="taskgrid" id="adhkarChecks"></div>
-  <div class="subhead">الذكر المطلق — الحد الأدنى 100، حتى 1000</div><div class="taskgrid" id="adhkarCounts"></div>
-  <div class="task"><label>ذكر آخر</label><input id="otherDhikrName" placeholder="اسم الذكر" style="width:110px"><input id="otherDhikrCount" type="number" min="0" max="1000" step="100" placeholder="100"></div>
-  <div class="subhead">رابعًا: ورد الدعاء — 5%</div><div class="task"><label><input type="checkbox" id="dua"> أتممت ورد الدعاء</label></div>
-  <div class="subhead">الصدقة — 5%</div><div class="task"><label>مقدار الصدقة (جنيه)</label><input id="charity" type="number" min="0" placeholder="0"></div>
- </div>
+<section class="page active" id="p-worship">
+<div class="card"><div class="ch"><div class="ct">🕌 الصلاة والقيام</div><span class="badge" id="b-prayer">0 / 25%</span></div><div id="prayers"></div><div class="row"><span class="lbl">صلاة القيام — عدد الركعات الزوجية</span><select id="qiyam"><option>0</option><option>2</option><option>4</option><option>6</option><option>8</option></select></div></div>
+<div class="card"><div class="ch"><div class="ct">📖 ورد القرآن</div><span class="badge" id="b-quran">0 / 20%</span></div>
+<div class="row"><span class="lbl">القراءة (عدد الأجزاء)</span><input id="juz" type="number" min="0" max="30" step=".25" placeholder="0"></div>
+<div class="row"><span class="lbl">الحفظ</span><select id="memo"><option value="0">لم يتم</option><option value=".5">نصف صفحة</option><option value="1">صفحة</option><option value="1.5">صفحة ونصف</option><option value="2">صفحتان</option><option value="3">3 صفحات فأكثر</option></select></div>
+<div class="row"><span class="lbl">التفسير (عدد الآيات حتى 20)</span><input id="tafsir" type="number" min="0" max="20"></div>
+<div class="row"><span class="lbl">التدبر اليومي</span><button class="check" data-key="tadabbur">لم يتم</button></div><label class="lbl"><b>آية استوقفتني:</b></label><textarea id="verse" placeholder="اكتبي الآية أو خاطرتك..."></textarea></div>
+<div class="card"><div class="ch"><div class="ct">📿 الأذكار</div><span class="badge" id="b-azkar">0 / 10%</span></div><div id="fixedAzkar"></div><div class="notice">الذكر المطلق: حددي هدفًا من 100 إلى 1000 لكل ذكر.</div><div id="mutlaq"></div><div class="flex"><input id="zikrName" placeholder="إضافة ذكر آخر"><input id="zikrTarget" type="number" min="100" max="1000" step="100" placeholder="100"><button class="btn" id="addZikr">+</button></div></div>
+<div class="card"><div class="ch"><div class="ct">🤲 الدعاء والصدقة</div><span class="badge" id="b-dua">0 / 10%</span></div><div class="row"><span class="lbl">ورد الدعاء (5%)</span><button class="check" data-key="dua">لم يتم</button></div><div class="row"><span class="lbl">الصدقة اليومية بالجنيه (5%)</span><input id="charity" type="number" min="0" placeholder="0"></div></div>
 </section>
-<section id="family" class="panel">
- <div class="card"><div class="sectionHead"><h2>الأسرة والمنزل</h2><span class="weight">17.5%</span></div><div class="progress"><i id="p-family"></i></div><div class="note" id="t-family"></div>
- <div class="subhead">وقت الأولاد</div><div class="taskgrid" id="childrenTasks"></div>
- <div class="subhead">المنزل</div><div class="taskgrid" id="homeTasks"></div>
- <div class="task"><label>مهمة منزلية إضافية</label><input id="extraHomeName" placeholder="اسم المهمة" style="width:120px"><input type="checkbox" id="extraHomeDone"></div>
- </div>
+<section class="page" id="p-family">
+<div class="card"><div class="ch"><div class="ct">👨‍👩‍👧‍👦 وقت الأولاد</div><span class="badge" id="b-family">0 / 17.5%</span></div><div id="kids"></div></div>
+<div class="card"><div class="ch"><div class="ct">🏡 مهام المنزل</div><span class="badge">ضمن الأسرة والمنزل</span></div><div id="home"></div><div class="flex"><input id="homeName" placeholder="إضافة مهمة منزلية"><button class="btn" id="addHome">إضافة</button></div></div>
 </section>
-<section id="mind" class="panel">
- <div class="card"><div class="sectionHead"><h2>غذاء العقل</h2><span class="weight">8.75%</span></div><div class="progress"><i id="p-mind"></i></div><div class="note" id="t-mind"></div>
- <div class="taskgrid">
- <div class="task"><label>القراءة (صفحات 1–200)</label><input id="readPages" type="number" min="0" max="200" placeholder="0"></div>
- <div class="task"><label>الأطروحة (1–10)</label><input id="thesis" type="number" min="0" max="10" placeholder="0"></div>
- <div class="task"><label>توثيق كتاب (1–10)</label><input id="bookDoc" type="number" min="0" max="10" placeholder="0"></div>
- </div></div>
+<section class="page" id="p-mind">
+<div class="card"><div class="ch"><div class="ct">📚 غذاء العقل</div><span class="badge" id="b-mind">0 / 8.75%</span></div><div class="row"><span class="lbl">القراءة (عدد الصفحات حتى 200)</span><input id="pages" type="number" min="0" max="200"></div><div class="row"><span class="lbl">الأطروحة (من 1 إلى 10)</span><input id="thesis" type="number" min="0" max="10"></div><div class="row"><span class="lbl">توثيق كتاب (من 1 إلى 10)</span><input id="doc" type="number" min="0" max="10"></div></div>
+<div class="card"><div class="ch"><div class="ct">✨ العادات والسلوكيات</div><span class="badge" id="b-habits">0 / 8.75%</span></div><div class="row"><span class="lbl">وقت الهاتف أقل من ساعة</span><button class="check" data-key="phone">لم يتم</button></div><div class="row"><span class="lbl">غسل الأسنان صباحًا</span><button class="check" data-key="teethAM">لم يتم</button></div><div class="row"><span class="lbl">غسل الأسنان مساءً</span><button class="check" data-key="teethPM">لم يتم</button></div><div class="row"><span class="lbl">الرياضة (بالدقائق، 10–120)</span><input id="exercise" type="number" min="0" max="120"></div></div>
+<div class="card"><div class="ch"><div class="ct">🥗 الطعام والسعرات</div><span class="badge" id="foodBadge">0 سعرة</span></div><div class="grid2"><label>الإفطار<input id="breakfast" type="number" min="0"></label><label>الغداء<input id="lunch" type="number" min="0"></label><label>العشاء<input id="dinner" type="number" min="0"></label><label>السناكس<input id="snacks" type="number" min="0"></label><label>المشروبات<input id="drinks" type="number" min="0"></label></div><div class="notice" id="calNotice">الهدف اليومي 1500 سعرة.</div></div>
 </section>
-<section id="habits" class="panel">
- <div class="card"><div class="sectionHead"><h2>العادات والغذاء</h2><span class="weight">8.75%</span></div><div class="progress"><i id="p-habits"></i></div><div class="note" id="t-habits"></div>
- <div class="subhead">العادات اليومية</div><div class="taskgrid">
- <div class="task"><label><input type="checkbox" id="phone"> وقت الهاتف أقل من ساعة</label></div>
- <div class="task"><label><input type="checkbox" id="teethAM"> غسل الأسنان صباحًا</label></div>
- <div class="task"><label><input type="checkbox" id="teethPM"> غسل الأسنان مساءً</label></div>
- <div class="task"><label>الرياضة (دقيقة)</label><input id="sport" type="number" min="0" max="120" step="5" placeholder="10"></div>
- </div>
- <div class="subhead">وجبات اليوم والسعرات</div><div class="note">أدخلي اسم الطعام والسعرات التقديرية لكل صنف. المجموع يُحسب تلقائيًا، وتجاوز 1500 سعرة يُعلَّم كتجاوز.</div>
- <div id="meals"></div><button class="btn light small" id="addMeal">+ إضافة صنف / مشروب</button>
- <div class="kpis" style="margin-top:12px"><div class="kpi"><span class="note">إجمالي السعرات</span><b id="mealSum">0</b></div><div class="kpi"><span class="note">الحد اليومي</span><b>1500</b><span id="calStatus" class="note">لم يتم التسجيل بعد</span></div></div>
- </div>
+<section class="page" id="p-budget">
+<div class="card"><div class="ch"><div class="ct">💰 الميزانية الشهرية</div></div><div class="row"><span class="lbl">مصدر الدخل الأول</span><input id="income1" type="number" min="0"></div><div class="row"><span class="lbl">مصدر الدخل الثاني</span><input id="income2" type="number" min="0"></div><p class="muted">الالتزامات والديون</p><div id="debts"></div><div class="flex"><input id="debtName" placeholder="اسم الالتزام"><input id="debtValue" type="number" placeholder="المبلغ"><button class="btn" id="addDebt">إضافة</button></div><div class="summary"><div class="stat"><b id="incomeTotal">0</b><span>إجمالي الدخل</span></div><div class="stat"><b id="debtTotal">0</b><span>الالتزامات</span></div><div class="stat"><b id="remaining">0</b><span>المتبقي</span></div></div></div>
+<div class="card"><div class="ch"><div class="ct">🧾 المصروفات اليومية</div></div><div class="row"><span class="lbl">التاريخ</span><input id="expenseDate" type="date"></div><div class="flex"><input id="expenseName" placeholder="اسم المصروف"><input id="expenseValue" type="number" min="0" placeholder="المبلغ"><button class="btn" id="addExpense">إضافة</button></div><div id="expenses"></div><div class="summary"><div class="stat"><b id="daySum">0</b><span>إجمالي اليوم</span></div><div class="stat"><b id="weekSum">0</b><span>إجمالي الأسبوع</span></div><div class="stat"><b id="monthSum">0</b><span>إجمالي الشهر</span></div></div></div>
 </section>
-<section id="money" class="panel">
- <div class="card"><div class="sectionHead"><h2>الميزانية الشخصية</h2><span class="weight">حساب مستقل</span></div>
- <div class="subhead">الدخل الشهري</div><div class="two">
- <div class="field"><label>مصدر الدخل الأول (ج.م)</label><input id="income1" type="number" min="0" placeholder="0"></div>
- <div class="field"><label>مصدر الدخل الثاني (ج.م)</label><input id="income2" type="number" min="0" placeholder="0"></div></div>
- <div class="subhead">المديونية — أربعة التزامات</div><div class="two" id="debts"></div>
- <div class="kpis"><div class="kpi"><span class="note">إجمالي الدخل</span><b id="incomeTotal">0 ج.م</b></div><div class="kpi"><span class="note">إجمالي الديون</span><b id="debtTotal">0 ج.م</b></div></div>
- </div>
- <div class="card"><div class="sectionHead"><h2>المصروفات</h2><button class="btn small" id="addExpense">+ إضافة مصروف</button></div>
- <div class="note">كل مصروف يُسجل بتاريخ اليوم المختار، ويمكن إضافة أي عدد من البنود.</div><div id="expenses"></div>
- <div class="kpis" style="margin-top:12px"><div class="kpi"><span class="note">مصروفات اليوم</span><b id="dayExpenses">0 ج.م</b></div><div class="kpi"><span class="note">المتبقي من الدخل الشهري</span><b id="remaining">0 ج.م</b></div></div>
- </div>
-</section>
-<section id="reports" class="panel">
- <div class="card"><div class="sectionHead"><h2>مركز التحليلات</h2><span class="weight">مقارنات دقيقة</span></div>
- <div class="field"><label>الفترة</label><select id="reportPeriod"><option value="week">الأسبوع الحالي</option><option value="month">الشهر الحالي</option><option value="year">السنة الحالية</option></select></div>
- <div class="kpis"><div class="kpi"><span class="note">متوسط الإنجاز</span><b id="avgScore">0%</b></div><div class="kpi"><span class="note">إجمالي المصروفات</span><b id="periodSpend">0 ج.م</b></div><div class="kpi"><span class="note">عدد الأيام المسجلة</span><b id="daysLogged">0</b></div><div class="kpi"><span class="note">إجمالي الصدقات</span><b id="periodCharity">0 ج.م</b></div></div>
- <div class="subhead">مقارنة الأقسام</div><div id="reportBars"></div>
- <div class="subhead">ملخص المصروفات</div><div id="expenseSummary" class="note">لا توجد بيانات بعد.</div>
- <div class="subhead">مقارنة بالفترة السابقة</div><div id="periodCompare" class="note">سجلي بيانات أكثر لعرض المقارنة.</div>
- </div>
-</section>
-<section id="backup" class="panel">
- <div class="card"><h2 style="margin-top:0">البيانات والنسخ الاحتياطي</h2><p class="note">تُحفظ بياناتك تلقائيًا على هذا الجهاز والمتصفح. احفظي نسخة احتياطية بانتظام، خاصة قبل تغيير الهاتف أو المتصفح.</p>
- <div class="two"><button class="btn" id="export">تنزيل نسخة احتياطية</button><label class="btn light" style="text-align:center">استعادة نسخة<input type="file" id="import" accept=".json,application/json" hidden></label></div>
- <button class="btn danger" id="clear" style="margin-top:12px">مسح جميع البيانات</button>
- <p class="note">ملاحظة: النسخة الحالية محلية ولا تزامن تلقائيًا بين الأجهزة. يمكن إضافة مزامنة سحابية آمنة في مرحلة لاحقة.</p>
- </div>
-</section>
+<section class="page" id="p-reports"><div class="card"><div class="ch"><div class="ct">📊 تقرير الإنجاز</div></div><div id="report"></div><div class="summary"><div class="stat"><b id="rPercent">0%</b><span>إنجاز اليوم</span></div><div class="stat"><b id="rCalories">0</b><span>السعرات</span></div><div class="stat"><b id="rCharity">0</b><span>الصدقة ج.م</span></div></div></div>
+<div class="card"><div class="ch"><div class="ct">💾 النسخ الاحتياطي</div></div><p class="muted">البيانات تحفظ على هذا الجهاز والمتصفح. نزّلي نسخة احتياطية دوريًا. لا تتضمن هذه النسخة مزامنة سحابية.</p><div class="flex"><button class="btn" id="backup">تنزيل نسخة احتياطية</button><label class="btn light" for="restoreFile">استعادة نسخة</label><input id="restoreFile" type="file" accept="application/json" hidden></div><div class="notice">حذف بيانات المتصفح أو التطبيق قد يؤدي إلى فقد البيانات إن لم توجد نسخة احتياطية.</div></div></section>
 </main>
-<footer>سَعْي • ﴿وَأَنْ لَيْسَ لِلْإِنْسَانِ إِلَّا مَا سَعَى﴾</footer>
-</div>
+<nav><button class="nav active" data-page="worship"><b>🕌</b>العبادات</button><button class="nav" data-page="family"><b>🏡</b>الأسرة</button><button class="nav" data-page="mind"><b>📚</b>العقل</button><button class="nav" data-page="budget"><b>💰</b>الميزانية</button><button class="nav" data-page="reports"><b>📊</b>التقارير</button></nav>
 <script>
-const $=id=>document.getElementById(id), today=()=>new Date().toISOString().slice(0,10);
-$('day').value=today();
-const quotes=["«إنما الأيام مراحل، فاغتنمي يومك بما ينفعك»","«أحب الأعمال إلى الله أدومها وإن قل»","«لا تنتظري يومًا مثاليًا؛ اصنعي خيرًا في يومك المتاح»","«خطوة صادقة كل يوم تصنع طريقًا طويلًا»","«وما توفيقي إلا بالله»"];
-$('quote').textContent=quotes[new Date().getDate()%quotes.length];
-const prayerNames=["صلاة الفجر","نافلة الفجر","الذكر بعد الفجر","صلاة الظهر","نافلة الظهر","الذكر بعد الظهر","صلاة العصر","الذكر بعد العصر","صلاة المغرب","نافلة المغرب","الذكر بعد المغرب","صلاة العشاء","نافلة العشاء","الذكر بعد العشاء"];
-const adhkarChecksNames=["أذكار الاستيقاظ","أذكار الصباح","أذكار المساء","أذكار النوم"];
-const dhikrNames=["سبحان الله وبحمده","الاستغفار","الصلاة على النبي ﷺ","لا حول ولا قوة إلا بالله","لا إله إلا الله وحده لا شريك له"];
-const childNames=["مذاكرة الأولاد","تحفيظ","قصص أو لعب","حوار تربوي"];
-const homeNames=["تنظيف المطبخ","تنظيف غرف النوم","تنظيف غرفة الجلوس","تنظيف الحمام","غسل الملابس","إعداد الطعام"];
-function checks(container,names,prefix){$(container).innerHTML=names.map((n,i)=>`<div class="task"><label><input type="checkbox" id="${prefix}${i}">${n}</label></div>`).join('')}
-checks('prayers',prayerNames,'pr');
-checks('adhkarChecks',adhkarChecksNames,'ad');
-checks('childrenTasks',childNames,'ch');
-checks('homeTasks',homeNames,'hm');
-$('adhkarCounts').innerHTML=dhikrNames.map((n,i)=>`<div class="task"><label>${n}</label><select id="dh${i}">${[0,100,200,300,400,500,600,700,800,900,1000].map(x=>`<option value="${x}">${x}</option>`).join('')}</select></div>`).join('');
-$('debts').innerHTML=[1,2,3,4].map(i=>`<div class="field"><label>الدين ${i} — الاسم والمبلغ</label><input id="debtName${i}" placeholder="اسم الدائن / الالتزام"><input id="debtVal${i}" type="number" min="0" placeholder="المبلغ بالجنيه"></div>`).join('');
-const groups={
- worship:{weight:65,items:()=>{let prayer=prayerNames.length+1, p=prayerNames.filter((_,i)=>$('pr'+i).checked).length+($('qiyam').value!=='0'?1:0);let q=Math.min(1,(+$('qRead').value||0)/1)+Math.min(1,(+$('qMem').value||0)/.5)+Math.min(1,(+$('qTaf').value||0)/1)+($('qTad').checked?1:0);q/=4;let a=adhkarChecksNames.filter((_,i)=>$('ad'+i).checked).length/4;let counts=dhikrNames.reduce((s,_,i)=>s+Math.min(1,(+$('dh'+i).value||0)/100),0)/5;let other=Math.min(1,(+$('otherDhikrCount').value||0)/100);let dua=$('dua').checked?1:0;let charity=Math.min(1,(+$('charity').value||0)>0?1:0);let qi=+$('qiyam').value?1:0;return [p/prayer,q,a*.5+counts*.5,dua,charity,qi]},parts:[25,20,10,5,5]},
- family:{weight:17.5,items:()=>[...childNames.map((_,i)=>$('ch'+i).checked),...homeNames.map((_,i)=>$('hm'+i).checked),$('extraHomeDone').checked].map(Boolean),parts:null},
- mind:{weight:8.75,items:()=>[Math.min(1,(+$('readPages').value||0)/10),Math.min(1,(+$('thesis').value||0)/1),Math.min(1,(+$('bookDoc').value||0)/1)],parts:null},
- habits:{weight:8.75,items:()=>[$('phone').checked,$('teethAM').checked,$('teethPM').checked,Math.min(1,(+$('sport').value||0)/10),mealCalories()<=1500&&mealCalories()>0].map(Number),parts:null}
-};
-function scoreGroup(k){let g=groups[k],v=g.items();if(k==='worship'){let w=g.parts;return (v[0]*w[0]+v[1]*w[1]+v[2]*w[2]+v[3]*w[3]+v[4]*w[4])/65}return v.reduce((a,b)=>a+b,0)/v.length}
-function allScore(){return scoreGroup('worship')*.65+scoreGroup('family')*.175+scoreGroup('mind')*.0875+scoreGroup('habits')*.0875}
-function mealCalories(){return [...document.querySelectorAll('.mealcal')].reduce((s,e)=>s+(+e.value||0),0)}
-function addMeal(name='',cal=0){let d=document.createElement('div');d.className='mealrow';d.innerHTML=`<input class="mealname" placeholder="الوجبة / الصنف / المشروب" value="${name.replaceAll('"','&quot;')}"><input class="mealcal" type="number" min="0" placeholder="سعرة" value="${cal||''}"><button class="btn danger small remove">×</button>`;$('meals').append(d);d.querySelectorAll('input').forEach(e=>e.addEventListener('input',()=>{updateCalories();save()}));d.querySelector('.remove').onclick=()=>{d.remove();updateCalories();save()};}
-$('addMeal').onclick=()=>addMeal();
-function updateCalories(){let c=mealCalories();$('mealSum').textContent=c;$('calTotal').textContent=c;$('calStatus').textContent=c===0?'لم يتم التسجيل بعد':c>1500?'تجاوزتِ 1500 سعرة':'داخل الحد اليومي';$('calStatus').style.color=c>1500?'#b33':'#28734e';}
-function addExpense(date='',name='',amount=''){let d=document.createElement('div');d.className='expense';d.innerHTML=`<input type="text" class="exname" placeholder="اسم المصروف" value="${name.replaceAll('"','&quot;')}"><input type="number" class="examount" min="0" placeholder="ج.م" value="${amount||''}"><button class="btn danger small">×</button>`;$('expenses').append(d);d.querySelectorAll('input').forEach(e=>e.addEventListener('input',()=>{updateMoney();save()}));d.querySelector('button').onclick=()=>{d.remove();updateMoney();save()};d.dataset.date=date||$('day').value;}
-$('addExpense').onclick=()=>{addExpense($('day').value);save()};
-function updateMoney(){let ex=[...document.querySelectorAll('.expense')],day=ex.filter(x=>x.dataset.date===$('day').value).reduce((s,x)=>s+(+x.querySelector('.examount').value||0),0),inc=(+$('income1').value||0)+(+$('income2').value||0),deb=[1,2,3,4].reduce((s,i)=>s+(+$('debtVal'+i).value||0),0);$('dayExpenses').textContent=day.toLocaleString('en-US')+' ج.م';$('expenseTotal').textContent=day.toLocaleString('en-US');$('incomeTotal').textContent=inc.toLocaleString('en-US')+' ج.م';$('debtTotal').textContent=deb.toLocaleString('en-US')+' ج.م';$('remaining').textContent=(inc-totalMonthExpenses()).toLocaleString('en-US')+' ج.م';}
-function totalMonthExpenses(){let d=$('day').value.slice(0,7);return [...document.querySelectorAll('.expense')].filter(x=>x.dataset.date.startsWith(d)).reduce((s,x)=>s+(+x.querySelector('.examount').value||0),0)}
-function updateUI(){let w=scoreGroup('worship')*100,f=scoreGroup('family')*100,m=scoreGroup('mind')*100,h=scoreGroup('habits')*100;$('p-worship').style.width=w+'%';$('p-family').style.width=f+'%';$('p-mind').style.width=m+'%';$('p-habits').style.width=h+'%';$('t-worship').textContent=Math.round(w)+'% من القسم';$('t-family').textContent=Math.round(f)+'% من القسم';$('t-mind').textContent=Math.round(m)+'% من القسم';$('t-habits').textContent=Math.round(h)+'% من القسم';$('overall').textContent=Math.round(allScore()*100)+'%';updateCalories();updateMoney();renderReports();}
-const fieldIds=['qiyam','qRead','qMem','qTaf','qTad','qAyah','dua','charity','otherDhikrName','otherDhikrCount','extraHomeName','extraHomeDone','readPages','thesis','bookDoc','phone','teethAM','teethPM','sport','income1','income2',...Array.from({length:4},(_,i)=>['debtName'+(i+1),'debtVal'+(i+1)]).flat(),...Array.from({length:14},(_,i)=>'pr'+i),...Array.from({length:4},(_,i)=>'ad'+i),...Array.from({length:5},(_,i)=>'dh'+i),...Array.from({length:4},(_,i)=>'ch'+i),...Array.from({length:6},(_,i)=>'hm'+i)];
-function snapshot(){return {fields:Object.fromEntries(fieldIds.map(id=>[id,$(id).type==='checkbox'?$(id).checked:$(id).value])),meals:[...document.querySelectorAll('.mealrow')].map(x=>[x.querySelector('.mealname').value,x.querySelector('.mealcal').value]),expenses:[...document.querySelectorAll('.expense')].filter(x=>x.dataset.date===$('day').value).map(x=>[x.dataset.date,x.querySelector('.exname').value,x.querySelector('.examount').value])}}
-let db=JSON.parse(localStorage.getItem('sayiDB')||'{}');
-function save(){db[$('day').value]=snapshot();localStorage.setItem('sayiDB',JSON.stringify(db));}
-function loadDay(date){$('day').value=date;let s=db[date];fieldIds.forEach(id=>{let el=$(id);if(s&&s.fields&&id in s.fields){if(el.type==='checkbox')el.checked=!!s.fields[id];else el.value=s.fields[id]}else{if(el.type==='checkbox')el.checked=false;else el.value=''}});$('meals').innerHTML='';(s?.meals||[]).forEach(x=>addMeal(x[0],x[1]));$('expenses').innerHTML='';Object.entries(db).forEach(([dt,rec])=>(rec.expenses||[]).forEach(x=>{if(x[0]===dt)addExpense(...x)}));updateUI();}
-function persistCurrent(){save();updateUI()}
-document.addEventListener('input',e=>{if(e.target.id!=='day')persistCurrent()});document.addEventListener('change',e=>{if(e.target.id!=='day')persistCurrent()});
-$('day').addEventListener('change',()=>loadDay($('day').value));
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.tab).classList.add('active');if(b.dataset.tab==='reports')renderReports()});
-function renderReports(){let period=$('reportPeriod').value||'week',now=new Date($('day').value+'T12:00:00'),start=new Date(now),end=new Date(now);if(period==='week'){let day=(now.getDay()+6)%7;start.setDate(now.getDate()-day);end.setDate(start.getDate()+6)}else if(period==='month'){start.setDate(1);end=new Date(now.getFullYear(),now.getMonth()+1,0)}else{start=new Date(now.getFullYear(),0,1);end=new Date(now.getFullYear(),11,31)}let keys=Object.keys(db).filter(k=>{let d=new Date(k+'T12:00:00');return d>=start&&d<=end});let vals=keys.map(k=>{let s=db[k];return s?.fields||{}});let avg=vals.length?vals.reduce((s,v)=>s+calcSaved(v),0)/vals.length:0;let ex=0,charity=0;keys.forEach(k=>{let s=db[k];(s?.expenses||[]).forEach(x=>ex+=+x[2]||0);charity+=+(s?.fields?.charity||0)});$('avgScore').textContent=Math.round(avg*100)+'%';$('periodSpend').textContent=ex.toLocaleString('en-US')+' ج.م';$('daysLogged').textContent=keys.length;$('periodCharity').textContent=charity.toLocaleString('en-US')+' ج.م';let names=[['العبادات',.65],['الأسرة والمنزل',.175],['غذاء العقل',.0875],['العادات',.0875]];$('reportBars').innerHTML=names.map(([n,w])=>{let v=keys.length?vals.reduce((s,x)=>s+calcGroupSaved(n,x),0)/keys.length:0;return `<div class="barline"><span>${n}</span><div class="progress"><i style="width:${Math.round(v*100)}%"></i></div><b>${Math.round(v*100)}%</b></div>`}).join('');$('expenseSummary').textContent=ex?`إجمالي الإنفاق في الفترة: ${ex.toLocaleString('en-US')} جنيه.`:'لا توجد مصروفات مسجلة في الفترة.';let prevStart=new Date(start),prevEnd=new Date(end);
-if(period==='week'){prevStart.setDate(prevStart.getDate()-7);prevEnd.setDate(prevEnd.getDate()-7)}
-else if(period==='month'){prevStart=new Date(now.getFullYear(),now.getMonth()-1,1);prevEnd=new Date(now.getFullYear(),now.getMonth(),0)}
-else{prevStart=new Date(now.getFullYear()-1,0,1);prevEnd=new Date(now.getFullYear()-1,11,31)}
-let prevKeys=Object.keys(db).filter(k=>{let d=new Date(k+'T12:00:00');return d>=prevStart&&d<=prevEnd});
-let prevAvg=prevKeys.length?prevKeys.reduce((s,k)=>s+calcSaved(db[k]?.fields||{}),0)/prevKeys.length:0;
-let prevSpend=0;prevKeys.forEach(k=>(db[k]?.expenses||[]).forEach(x=>prevSpend+=+x[2]||0));
-let scoreDiff=Math.round((avg-prevAvg)*100),spendDiff=ex-prevSpend;
-$('periodCompare').textContent=prevKeys.length
- ? `مقارنة بالفترة السابقة: متوسط الإنجاز ${scoreDiff>0?'زاد '+scoreDiff+' نقطة مئوية':scoreDiff<0?'انخفض '+Math.abs(scoreDiff)+' نقطة مئوية':'لم يتغير'}؛ المصروفات ${spendDiff>0?'زادت '+spendDiff.toLocaleString('en-US')+' ج.م':spendDiff<0?'انخفضت '+Math.abs(spendDiff).toLocaleString('en-US')+' ج.م':'لم تتغير'}.`
- : 'لا توجد بيانات مسجلة في الفترة السابقة للمقارنة بعد.';}
-function calcGroupSaved(name,v){if(name==='العبادات'){let p=(prayerNames.filter((_,i)=>v['pr'+i]).length+(v.qiyam&&v.qiyam!=='0'?1:0))/15,q=(Math.min(1,(+v.qRead||0))+Math.min(1,(+v.qMem||0)/.5)+Math.min(1,(+v.qTaf||0))+(v.qTad?1:0))/4,a=adhkarChecksNames.filter((_,i)=>v['ad'+i]).length/4,c=dhikrNames.reduce((s,_,i)=>s+Math.min(1,(+v['dh'+i]||0)/100),0)/5;return (p*25+q*20+(a*.5+c*.5)*10+(v.dua?5:0)+((+v.charity||0)>0?5:0))/65}if(name==='الأسرة والمنزل'){return [...Array.from({length:4},(_,i)=>!!v['ch'+i]),...Array.from({length:6},(_,i)=>!!v['hm'+i]),!!v.extraHomeDone].filter(Boolean).length/11}if(name==='غذاء العقل')return (Math.min(1,(+v.readPages||0)/10)+Math.min(1,+v.thesis||0)+Math.min(1,+v.bookDoc||0))/3;return ([v.phone,v.teethAM,v.teethPM,Math.min(1,(+v.sport||0)/10)].filter(Boolean).length+(+v.sport>0?0:0))/4}
-function calcSaved(v){return calcGroupSaved('العبادات',v)*.65+calcGroupSaved('الأسرة والمنزل',v)*.175+calcGroupSaved('غذاء العقل',v)*.0875+calcGroupSaved('العادات',v)*.0875}
-$('reportPeriod').onchange=renderReports;
-$('export').onclick=()=>{save();let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='sayi-backup-'+today()+'.json';a.click();URL.revokeObjectURL(a.href)};
-$('import').onchange=async e=>{try{let obj=JSON.parse(await e.target.files[0].text());if(!obj||typeof obj!=='object')throw 0;db=obj;localStorage.setItem('sayiDB',JSON.stringify(db));loadDay($('day').value);alert('تمت استعادة النسخة بنجاح')}catch{alert('تعذر قراءة ملف النسخة الاحتياطية')}};
-$('clear').onclick=()=>{if(confirm('هل أنتِ متأكدة من مسح جميع البيانات؟ لا يمكن التراجع.')){localStorage.removeItem('sayiDB');db={};loadDay($('day').value)}};
-loadDay(today());
-if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+(()=>{'use strict';
+const $=id=>document.getElementById(id),today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')},KEY='sayi_v3';
+const prayerGroups=[['الفجر',[['فرض الفجر','fajr'],['نافلة الفجر','fajrSunna'],['ذكر بعد الفجر','fajrDhikr']]],['الظهر',[['فرض الظهر','dhuhr'],['نافلة الظهر','dhuhrSunna'],['الذكر','dhuhrDhikr']]],['العصر',[['فرض العصر','asr'],['الذكر','asrDhikr']]],['المغرب',[['فرض المغرب','maghrib'],['النافلة','maghribSunna'],['الذكر','maghribDhikr']]],['العشاء',[['فرض العشاء','isha'],['النافلة','ishaSunna'],['الذكر','ishaDhikr']]]];
+const fixed=[['أذكار الاستيقاظ','wake'],['أذكار الصباح','morning'],['أذكار المساء','evening'],['أذكار النوم','sleep']];
+const zikrDefault=['سبحان الله وبحمده','أستغفر الله','الصلاة على النبي ﷺ','لا حول ولا قوة إلا بالله','لا إله إلا الله وحده لا شريك له'];
+const kidsDefault=[['مذاكرة الأولاد','study'],['تحفيظ القرآن','kidsQuran'],['قصص أو لعب','play'],['حوار تربوي','dialogue']];
+const homeDefault=[['تنظيف المطبخ','kitchen'],['ترتيب غرف النوم','bedrooms'],['ترتيب غرفة الجلوس','living'],['تنظيف الحمام','bathroom'],['غسل الملابس','laundry'],['إعداد الطعام','cooking']];
+let db;try{db=JSON.parse(localStorage.getItem(KEY))||{days:{},customHome:[],customZikr:[],budget:{income1:0,income2:0,debts:[],expenses:[]}}}catch(e){db={days:{},customHome:[],customZikr:[],budget:{income1:0,income2:0,debts:[],expenses:[]}}}
+db.days||={};db.customHome||=[];db.customZikr||=[];db.budget||={income1:0,income2:0,debts:[],expenses:[]};db.budget.debts||=[];db.budget.expenses||=[];
+let date=today();$('date').value=date;$('expenseDate').value=date;
+const day=()=>db.days[date]||(db.days[date]={checks:{},v:{},counts:{},targets:{},verse:''}),save=()=>localStorage.setItem(KEY,JSON.stringify(db)),num=id=>Math.max(0,Number($(id).value)||0),clamp=(x,max)=>Math.min(max,Math.max(0,x)),fraction=(x,max)=>clamp(x,max)/max;
+function toggle(key){day().checks[key]=!day().checks[key];save();render()}
+function button(key,label,small=false){let b=document.createElement('button');b.className='check'+(small?' small':'')+(day().checks[key]?' on':'');b.textContent=day().checks[key]?'تم ✓':label;b.onclick=()=>toggle(key);return b}
+function listChecks(el,items){$(el).innerHTML='';items.forEach(([label,key])=>{let r=document.createElement('div');r.className='row';let s=document.createElement('span');s.className='lbl';s.textContent=label;r.append(s,button(key,'لم يتم'));$(el).append(r)})}
+function renderPrayer(){let c=$('prayers');c.innerHTML='';prayerGroups.forEach(([name,items])=>{let box=document.createElement('div');box.style.cssText='border:1px solid var(--line);border-radius:11px;padding:9px;margin-bottom:8px';let h=document.createElement('b');h.textContent=name;h.style.color='var(--green)';let g=document.createElement('div');g.className='smallgrid';items.forEach(([label,key])=>g.append(button(key,label,true)));box.append(h,g);c.append(box)})}
+function names(){return [...zikrDefault,...db.customZikr]}
+function renderZikr(){listChecks('fixedAzkar',fixed);let c=$('mutlaq');c.innerHTML='';names().forEach((name,i)=>{let r=document.createElement('div');r.className='row';let s=document.createElement('span');s.className='lbl';s.textContent=name;let count=document.createElement('input');count.type='number';count.min='0';count.max='1000';count.placeholder='العدد';count.value=day().counts[i]||'';count.onchange=()=>{day().counts[i]=clamp(count.value,1000);save();render()};let target=document.createElement('select');[100,200,300,500,700,1000].forEach(n=>{let o=document.createElement('option');o.value=n;o.textContent='هدف '+n;if(n===(day().targets[i]||100))o.selected=true;target.append(o)});target.onchange=()=>{day().targets[i]=Number(target.value);save();render()};r.append(s,count,target);if(i>=zikrDefault.length){let d=document.createElement('button');d.className='del';d.textContent='حذف';d.onclick=()=>{db.customZikr.splice(i-zikrDefault.length,1);save();render()};r.append(d)}c.append(r)})}
+function renderFamily(){listChecks('kids',kidsDefault);let items=[...homeDefault,...db.customHome.map((n,i)=>[n,'custom'+i])];listChecks('home',items);$('home').querySelectorAll('.row').forEach((r,i)=>{if(i>=homeDefault.length){let d=document.createElement('button');d.className='del';d.textContent='حذف';d.onclick=()=>{db.customHome.splice(i-homeDefault.length,1);save();render()};r.append(d)}})}
+function storeFields(){let ids=['qiyam','juz','memo','tafsir','charity','pages','thesis','doc','exercise','breakfast','lunch','dinner','snacks','drinks'];ids.forEach(id=>day().v[id]=$(id).value);day().verse=$('verse').value;save()}
+function restoreFields(){let ids=['qiyam','juz','memo','tafsir','charity','pages','thesis','doc','exercise','breakfast','lunch','dinner','snacks','drinks'];ids.forEach(id=>$(id).value=day().v[id]??'');$('verse').value=day().verse||''}
+function calories(){return ['breakfast','lunch','dinner','snacks','drinks'].reduce((s,id)=>s+num(id),0)}
+function scores(){let prayerKeys=prayerGroups.flatMap(g=>g[1].map(x=>x[1])),prayer=prayerKeys.filter(k=>day().checks[k]).length/prayerKeys.length*23.5+num('qiyam')/8*1.5;
+let quran=fraction(num('juz'),1)*8+fraction(num('memo'),1)*5+fraction(num('tafsir'),20)*5+(day().checks.tadabbur?2:0);
+let f=fixed.filter(x=>day().checks[x[1]]).length/4*5;let zn=names(),z=zn.length?zn.reduce((s,n,i)=>s+fraction(day().counts[i]||0,day().targets[i]||100),0)/zn.length*5:0;
+let dua=(day().checks.dua?5:0)+(num('charity')>0?5:0);
+let famKeys=[...kidsDefault.map(x=>x[1]),...homeDefault.map(x=>x[1]),...db.customHome.map((_,i)=>'custom'+i)],family=famKeys.filter(k=>day().checks[k]).length/famKeys.length*17.5;
+let mind=fraction(num('pages'),20)*3.75+fraction(num('thesis'),1)*2.5+fraction(num('doc'),1)*2.5;
+let habits=['phone','teethAM','teethPM'].filter(k=>day().checks[k]).length/3*3.75+fraction(num('exercise'),30)*2.5+(calories()>0&&calories()<=1500?2.5:0);
+return {prayer,quran,azkar:f+z,dua,family,mind,habits}}
+function badge(id,x,max){$(id).textContent=x.toFixed(1).replace('.0','')+' / '+max+'%'}
+function renderProgress(){let s=scores(),total=Object.values(s).reduce((a,b)=>a+b,0),cal=calories();badge('b-prayer',s.prayer,25);badge('b-quran',s.quran,20);badge('b-azkar',s.azkar,10);badge('b-dua',s.dua,10);badge('b-family',s.family,17.5);badge('b-mind',s.mind,8.75);badge('b-habits',s.habits,8.75);$('totalFill').style.width=Math.min(100,total)+'%';$('totalText').textContent='إنجاز اليوم: '+Math.round(total)+'%';$('calText').textContent='السعرات: '+cal+' / 1500';$('foodBadge').textContent=cal+' سعرة';$('calNotice').textContent=cal>1500?'تجاوزتِ الهدف بمقدار '+(cal-1500)+' سعرة.':'الهدف اليومي 1500 سعرة.';$('calNotice').style.color=cal>1500?'var(--red)':'inherit'}
+function renderReport(){let s=scores(),arr=[['الصلاة والقيام',s.prayer,25],['القرآن',s.quran,20],['الأذكار',s.azkar,10],['الدعاء والصدقة',s.dua,10],['الأسرة والمنزل',s.family,17.5],['غذاء العقل',s.mind,8.75],['العادات',s.habits,8.75]];$('report').innerHTML='';arr.forEach(([n,x,m])=>{let d=document.createElement('div');d.className='baritem';let l=document.createElement('div');l.className='barlabel';l.innerHTML='<span></span><span></span>';l.children[0].textContent=n;l.children[1].textContent=x.toFixed(1)+' / '+m+'%';let b=document.createElement('div');b.className='bar';let i=document.createElement('i');i.style.width=x/m*100+'%';b.append(i);d.append(l,b);$('report').append(d)});$('rPercent').textContent=Math.round(Object.values(s).reduce((a,b)=>a+b,0))+'%';$('rCalories').textContent=calories();$('rCharity').textContent=num('charity')}
+function budgetRender(){let b=db.budget;$('income1').value=b.income1||'';$('income2').value=b.income2||'';$('debts').innerHTML='';b.debts.forEach((x,i)=>{let r=document.createElement('div');r.className='item';let t=document.createElement('span');t.textContent=x.name+' — '+x.amount+' ج.م';let d=document.createElement('button');d.className='del';d.textContent='حذف';d.onclick=()=>{b.debts.splice(i,1);save();budgetRender()};r.append(t,d);$('debts').append(r)});let income=(+b.income1||0)+(+b.income2||0),debt=b.debts.reduce((s,x)=>s+(+x.amount||0),0);$('incomeTotal').textContent=income.toLocaleString('ar-EG');$('debtTotal').textContent=debt.toLocaleString('ar-EG');$('remaining').textContent=(income-debt).toLocaleString('ar-EG');expenseRender()}
+function expenseRender(){let b=db.budget,d=$('expenseDate').value||date,items=b.expenses.filter(x=>x.date===d);$('expenses').innerHTML='';items.forEach(x=>{let idx=b.expenses.indexOf(x),r=document.createElement('div');r.className='item';let s=document.createElement('span');s.textContent=x.name+' — '+x.amount+' ج.م';let del=document.createElement('button');del.className='del';del.textContent='حذف';del.onclick=()=>{b.expenses.splice(idx,1);save();expenseRender()};r.append(s,del);$('expenses').append(r)});let sum=a=>a.reduce((v,x)=>v+(+x.amount||0),0);let dt=new Date(d+'T12:00:00'),start=new Date(dt);start.setDate(dt.getDate()-((dt.getDay()+6)%7));let end=new Date(start);end.setDate(start.getDate()+7);let iso=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');$('daySum').textContent=sum(items).toLocaleString('ar-EG');$('weekSum').textContent=sum(b.expenses.filter(x=>x.date>=iso(start)&&x.date<iso(end))).toLocaleString('ar-EG');$('monthSum').textContent=sum(b.expenses.filter(x=>x.date.startsWith(d.slice(0,7)))).toLocaleString('ar-EG')}
+function render(){restoreFields();renderPrayer();renderZikr();renderFamily();document.querySelectorAll('[data-key]').forEach(b=>{let on=!!day().checks[b.dataset.key];b.classList.toggle('on',on);b.textContent=on?'تم ✓':'لم يتم'});renderProgress();renderReport();budgetRender()}
+function addZikr(){let n=$('zikrName').value.trim();if(!n)return alert('اكتبي اسم الذكر.');db.customZikr.push(n);day().targets[names().length-1]=Math.min(1000,Math.max(100,+$('zikrTarget').value||100));$('zikrName').value='';$('zikrTarget').value='';save();render()}
+function addHome(){let n=$('homeName').value.trim();if(!n)return;db.customHome.push(n);$('homeName').value='';save();render()}
+function addDebt(){let n=$('debtName').value.trim(),v=+$('debtValue').value;if(!n||v<=0)return alert('أدخلي اسم الالتزام ومبلغه.');if(db.budget.debts.length>=4)return alert('يمكن تسجيل أربعة التزامات أو ديون كحد أقصى.');db.budget.debts.push({name:n,amount:v});$('debtName').value='';$('debtValue').value='';save();budgetRender()}
+function addExpense(){let n=$('expenseName').value.trim(),v=+$('expenseValue').value,d=$('expenseDate').value||date;if(!n||v<=0)return alert('أدخلي اسم المصروف ومبلغه.');db.budget.expenses.push({name:n,amount:v,date:d});$('expenseName').value='';$('expenseValue').value='';save();expenseRender()}
+function backup(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='sayi-backup-'+today()+'.json';a.click();URL.revokeObjectURL(url)}
+function restore(file){let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.days||!x.budget)throw 0;if(!confirm('استبدال البيانات الحالية بالنسخة المختارة؟'))return;db=x;save();render();alert('تمت الاستعادة.')}catch(e){alert('الملف غير صالح.')}};r.readAsText(file)}
+document.querySelectorAll('[data-key]').forEach(b=>b.addEventListener('click',()=>toggle(b.dataset.key)));
+['qiyam','juz','memo','tafsir','charity','verse','pages','thesis','doc','exercise','breakfast','lunch','dinner','snacks','drinks'].forEach(id=>$(id).addEventListener('input',()=>{storeFields();renderProgress();renderReport()}));
+$('date').onchange=()=>{storeFields();date=$('date').value||today();$('expenseDate').value=date;render()};
+$('expenseDate').onchange=expenseRender;$('addZikr').onclick=addZikr;$('addHome').onclick=addHome;$('addDebt').onclick=addDebt;$('addExpense').onclick=addExpense;$('backup').onclick=backup;$('restoreFile').onchange=e=>{if(e.target.files[0])restore(e.target.files[0]);e.target.value=''};
+['income1','income2'].forEach(id=>$(id).onchange=()=>{db.budget[id]=+$(id).value||0;save();budgetRender()});
+document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==='p-'+b.dataset.page));window.scrollTo(0,0)});
+render();
+const quotes=['«وأن ليس للإنسان إلا ما سعى»','خطوة صغيرة ثابتة خير من اندفاع ينقطع.','لا تستهيني بعملٍ صالحٍ تكررينه كل يوم.','ابدئي بما تستطيعين، وأكملي مستعينة بالله.','ليس المطلوب يومًا كاملًا بلا نقص؛ بل سعيٌ يتجدد.'];const q=quotes[Math.floor(Date.now()/86400000)%quotes.length];const quoteEl=document.querySelector('.quote');if(quoteEl)quoteEl.textContent=q;
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+})();
 </script>
 </body></html>
