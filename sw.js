@@ -1,4 +1,4 @@
-const CACHE_NAME = 'saee-v3-prayer-mind-habits';
+const CACHE_NAME = 'saee-v4-progress-dashboard';
 const ASSETS = ['./', './index.html', './manifest.json'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS)));
